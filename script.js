@@ -16,143 +16,87 @@ update the feedback element accordingly.
 ○ When clicked, load the next question and re-enable the answer
 buttons.*/
 
-// Store our page elements in variables
+// STEP 1: Get elements from HTML
+const questionDisplay = document.getElementById("question");
 
-const questionDisplay = document.getElementById('question');
-const counter = document.getElementById('counter');
+const btn1 = document.getElementById("button1");
+const btn2 = document.getElementById("button2");
+const btn3 = document.getElementById("button3");
+const btn4 = document.getElementById("button4");
 
-const btn1 = document.getElementById('button1');
-const btn2 = document.getElementById('button2');
-const btn3 = document.getElementById('button3');
-const btn4 = document.getElementById('button4');
+const feedback = document.getElementById("feedback");
+const nextButton = document.getElementById("nextQuestion");
 
-const feedbackTag = document.getElementById('feedback');
-
-const nextBtn = document.getElementById('nextQuestion');
-
-let currentQuestionIndex = -1;
-const questionArr = [
-
-    {   
+// quizz data (questions in array)
+const questions = [
+    {
         question: "What is HTML?",
         options: [
             "Hypertransfer Management Language",
             "High-Tech Machine Learning",
             "Hypertext Markup Language",
-            "Home Tool Markup Library",
+            "Home Tool Markup Library"
         ],
         correctIndex: 2
     },
-
-    {   
+    {
         question: "What is CSS?",
         options: [
             "Computer Style System",
             "Creative Sheet Structure",
             "Cascading Script Syntax",
-            "Cascading Style Sheets",
+            "Cascading Style Sheets"
         ],
         correctIndex: 3
-    },
-
-    {   
-        question: "What is JS?",
-        options: [
-            "JavaScript",
-            "JavaSource",
-            "JointScript",
-            "JavaSystem",
-        ],
-        correctIndex: 0
-    },
-
-    {   
-        question: "What is DOM?",
-        options: [
-            "Digital Online Media",
-            "Document Object Model",
-            "Dynamic Object Manager",
-            "Document Organization Method",
-        ],
-        correctIndex: 1
-    },
-
-    {   
-        question: "What is API?",
-        options: [
-            "Automated Program Integration",
-            "Application Process Input",
-            "Application Programming Interface",
-            "Advanced Programming Interaction",
-        ],
-        correctIndex: 2
     }
-
 ];
 
-nextBtn.addEventListener('click', nextQuestion);
-btn1.addEventListener('click', () => checkAnswer(0));
-btn2.addEventListener('click', () => checkAnswer(1));
-btn3.addEventListener('click', () => checkAnswer(2));
-btn4.addEventListener('click', () => checkAnswer(3));
+// track the question
 
+let currentQuestionIndex = -1;
+
+//Button click events
+
+nextButton.addEventListener("click", nextQuestion);
+
+btn1.addEventListener("click", () => checkAnswer(0));
+btn2.addEventListener("click", () => checkAnswer(1));
+btn3.addEventListener("click", () => checkAnswer(2));
+btn4.addEventListener("click", () => checkAnswer(3));
+
+// move to next question
 
 function nextQuestion() {
 
     currentQuestionIndex++;
 
-    feedbackTag.style.visibility = "hidden";
+    // If quiz finished
+    currentQuestionIndex >= questions.length
+        ? endQuiz()
+        : loadQuestion();
+}
 
-    nextBtn.innerHTML = "Next Question";
+// Displays questions
 
-    loadQuestion();
+function loadQuestion() {
 
-    nextBtn.disabled = true;
+    let q = questions[currentQuestionIndex];
+
+    questionDisplay.textContent = q.question;
+
+    btn1.textContent = q.options[0];
+    btn2.textContent = q.options[1];
+    btn3.textContent = q.options[2];
+    btn4.textContent = q.options[3];
+
+    feedback.textContent = "";
+
+    nextButton.disabled = true;
 
     btn1.disabled = false;
     btn2.disabled = false;
     btn3.disabled = false;
     btn4.disabled = false;
 
-}
-
-function loadQuestion() {
-
-    let currentQuestion = questionArr[currentQuestionIndex];
-    questionDisplay.textContent = currentQuestion["question"];
-
-    let op1 = currentQuestion["options"][0];
-    btn1.innerHTML = op1;
-
-    let op2 = currentQuestion["options"][1];
-    btn2.innerHTML = op2;
-
-    let op3 = currentQuestion["options"][2];
-    btn3.innerHTML = op3;
-
-    let op4 = currentQuestion["options"][3];
-    btn4.innerHTML = op4;
-
-}
-
-function checkAnswer(btnValue) {
-
-    let currentQuestion = questionArr[currentQuestionIndex];
-    let correctAnswer =  currentQuestion["correctIndex"];
-
-    feedbackTag.style.visibility = "visible";
-
-    if(btnValue === correctAnswer) {
-        feedbackTag.innerHTML = "Correct!";
-    } else {
-        feedbackTag.innerHTML = "Incorrect!";
-    }
-
-    nextBtn.disabled = false;
-
-    btn1.disabled = true;
-    btn2.disabled = true;
-    btn3.disabled = true;
-    btn4.disabled = true;
-
+    nextButton.textContent = "Next Question";
 }
